@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VAPT Survey Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+    <link rel="icon" type="image/png" href="logo-blue.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div style="text-align: center; margin-bottom: px;">
+            <img src="logo-blue.png" alt="QT Global Logo" style="max-width: 100px; height: auto;">
+        </div>
+        <h1 class="fw-bold">VAPT Survey Form</h1>
+        <div class="wizard-progress">
+            <div class="wizard-dot" id="dot-0"></div>
+            <div class="wizard-dot" id="dot-1"></div>
+            <div class="wizard-dot" id="dot-2"></div>
+        </div>
+
+        <form id="wizardForm" class="align-items-center justify-content-center" method="POST" action="submit-form.php">
+            <!-- Step 1 -->
+            <div class="step active" id="step-0">
+                <div class="section-title">Company Infos</div>
+                <label for="company-name">Name of the company</label>
+                <input type="text" id="company-name" name="company-name"  class="form-control" required>
+
+                <label for="industry">Industry</label>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <select id="industry" name="industry" required style="flex: 1;" class="form-select">
+                            <option value="" disabled selected>Select industry</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Finance">Finance</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Education">Education</option>
+                            <option value="Manufacturing">Manufacturing</option>
+                            <option value="Retail">Retail</option>
+                            <option value="Telecommunications">Telecommunications</option>
+                       
+                            <option value="Energy">Energy</option>
+                            <option value="Transportation">Transportation</option>
+                            <option value="Hospitality">Hospitality</option>
+                            <option value="Construction">Construction</option>
+                            <option value="Legal">Legal</option>
+                            <option value="Real Estate">Real Estate</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+       
+
+                <label for="address">Address</label>
+                <input type="text" id="address" name="address"  class="form-control" required>
+                <div class="wizard-buttons " >
+                    <span></span>
+                    <button  type="button" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+            <!-- Step 2 -->
+            <div class="step" id="step-1">
+                <div class="section-title">VAPT Details</div>
+                <label for="domain">Domain name/IP Address</label>
+                <input type="text" id="domain" name="domain"  class="form-control" required>
+
+                <label for="webapp">Web App</label>
+                <input type="text" id="webapp" name="webapp"  class="form-control" required>
+
+                <label for="contact-person">Contact person (Phone number or Email)</label>
+                <input type="text" id="contact-person" name="contact-person"  class="form-control" required>
+                <div class="wizard-buttons">
+                    <button type="button" onclick="prevStep()">Back</button>
+                    <button class="next-button" type="button" onclick="nextStep()">Next</button>
+                </div>
+            </div>
+            <!-- Step 3 -->
+            <div class="step" id="step-2">
+                <div class="section-title">Comments</div>
+                <textarea id="comments" name="comments" placeholder="Your comments..."></textarea>
+                <div class="wizard-buttons">
+                    <button type="button" class="btn" onclick="prevStep()">Back</button>
+                    <button class="next-button" type="submit">Submit</button>
+                </div>
+            </div>
+        </form>
+        <div class="info" style="margin-top: 24px;">
+            For further information: <br>
+            <!-- <a href="mailto:info@qtsoftware.com">info@qtsoftwareltd.com</a> -->
+            <a href="mailto:cybersecurity@qtsoftware.com">cybersecurity@qtsoftwareltd.com</a>
+        </div>
+    </div>
+    <script>
+        const steps = document.querySelectorAll('.step');
+        const dots = document.querySelectorAll('.wizard-dot');
+        let currentStep = 0;
+
+        function showStep(n) {
+            steps.forEach((step, i) => {
+                step.classList.toggle('active', i === n);
+                dots[i].classList.toggle('active', i === n);
+            });
+        }
+        dots.forEach((dot, idx) => {
+            dot.style.cursor = 'pointer';
+            dot.addEventListener('click', () => {
+                // Only allow navigation to previous or current step
+                if (idx <= currentStep) {
+                    currentStep = idx;
+                    showStep(currentStep);
+                }
+            });
+        });
+
+        function nextStep() {
+            // Validate current step required fields
+            const currentFields = steps[currentStep].querySelectorAll('input[required]');
+            for (let field of currentFields) {
+                if (!field.value.trim()) {
+                    field.focus();
+                    field.style.borderColor = '#F9A826';
+                    setTimeout(() => field.style.borderColor = '', 1000);
+                    return;
+                }
+            }
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 0) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        }
+
+        // Progress dots initial state
+        showStep(currentStep);
+
+        // Optional: Prevent form submission for demo
+ document.getElementById('wizardForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  // Collect data from form fields
+  const data = {
+    companyName: document.getElementById('company-name').value.trim(),
+    industry: document.getElementById('industry').value,
+    address: document.getElementById('address').value.trim(),
+    domain: document.getElementById('domain').value.trim(),
+    webApp: document.getElementById('webapp').value.trim(),
+    contactPerson: document.getElementById('contact-person').value.trim(),
+    comments: document.getElementById('comments').value.trim()
+  };
+
+  try {
+    const response = await fetch('http://localhost:3000/api/survey', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+    });
+
+    if (response.ok) {
+      // Success: show thank you message etc.
+      // You can keep your existing thank you logic here.
+      document.getElementById('wizardForm').style.display = 'none';
+      document.querySelector('.info').style.display = 'none';
+      document.querySelector('.wizard-progress').style.display = 'none';
+      document.querySelectorAll('.section-title').forEach(el => el.style.display = 'none');
+
+      const thankYouMsg = document.createElement('div');
+      thankYouMsg.className = 'thank-you-message';
+      thankYouMsg.innerHTML = `
+        <div style="border-radius: 16px; padding: 40px 32px; text-align: center; max-width: 420px; margin: 48px auto 0 auto; font-family: 'Roboto', sans-serif;">
+          <svg width="64" height="64" fill="none" viewBox="0 0 64 64" style="margin-bottom: 16px;">
+            <circle cx="32" cy="32" r="32" fill="#054163"/>
+            <path d="M20 34l8 8 16-16" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h2 style="color:#222; margin-bottom: 12px;">Thank you for your time!</h2>
+          <p style="color:#444; font-size: 1.1em; margin-bottom: 20px;">
+            Your response has been sent successfully.
+          </p>
+          <a href="https://www.qtglobal.rw" target="_blank" style="display: inline-block; background: #054163; color: #fff; text-decoration: none; padding: 12px 28px; border-radius: 8px; font-weight: light; font-size: 1em; transition: background 0.2s;">Visit qtglobal.rw</a>
+        </div>
+      `;
+      document.querySelector('.container').appendChild(thankYouMsg);
+
+    } else {
+      const err = await response.json();
+      alert('Error submitting form: ' + (err.error || 'Unknown error'));
+    }
+  } catch (err) {
+    alert('Network error: ' + err.message);
+  }
+});
+
+        document.getElementById('wizardForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('wizardForm').style.display = 'none';
+            document.querySelector('.info').style.display = 'none';
+            document.querySelector('.wizard-progress').style.display = 'none';
+            // Hide all section-title elements
+            document.querySelectorAll('.section-title').forEach(el => el.style.display = 'none');
+
+            const thankYouMsg = document.createElement('div');
+            thankYouMsg.className = 'thank-you-message';
+            thankYouMsg.innerHTML = `
+            <div style="
+            
+            border-radius: 16px;
+            // box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            padding: 40px 32px;
+            text-align: center;
+            max-width: 420px;
+            margin: 48px auto 0 auto;
+            font-family: 'Roboto', sans-serif;
+            ">
+            <svg width="64" height="64" fill="none" viewBox="0 0 64 64" style="margin-bottom: 16px;">
+            <circle cx="32" cy="32" r="32" fill=" #054163"/>
+            <path d="M20 34l8 8 16-16" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h2 style="color:#222; margin-bottom: 12px;">Thank you for your time!</h2>
+            <p style="color:#444; font-size: 1.1em; margin-bottom: 20px;">
+            Your response has been sent successfully.
+            </p>
+            <a href="https://www.qtglobal.rw" target="_blank" style="
+            display: inline-block;
+            background:  #054163;
+            color: #fff;
+            text-decoration: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: light;
+            font-size: 1em;
+            transition: background 0.2s;
+            " onmouseover="this.style.background=' #054163'" onmouseout="this.style.background='#054163'">
+            Visit qtglobal.rw
+            </a>
+            </div>
+            `;
+            document.querySelector('.container').appendChild(thankYouMsg);
+        });
+    </script>
+</body>
+</html>
