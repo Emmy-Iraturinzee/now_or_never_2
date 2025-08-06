@@ -30,7 +30,7 @@
             min-height: 100vh;
         }
         .navbar {
-            background: #054163;
+            background: #032e47;
             border-bottom: 1px solid #054163;
         }
         .navbar-brand img {
@@ -208,13 +208,31 @@
         });
     </script>
     <!-- Hero Section -->
-    <section class="hero-section">
-        <div class="container">
+    <section class="hero-section" style="position: relative; overflow: hidden; background: none;">
+        <div id="moving-bg" style="position: absolute; inset: 0; z-index: 0; background: url('images/globe.jpg') center center/cover no-repeat;"></div>
+        <script>
+            // Animate background position for a slightly more noticeable moving effect
+            window.addEventListener('DOMContentLoaded', function() {
+            const bg = document.getElementById('moving-bg');
+            let x = 50, y = 50, dx = 0.02, dy = 0.015;
+            function animateBg() {
+                x += dx;
+                y += dy;
+                if (x > 54 || x < 46) dx = -dx;
+                if (y > 54 || y < 46) dy = -dy;
+                bg.style.backgroundPosition = `${x}% ${y}%`;
+                requestAnimationFrame(animateBg);
+            }
+            animateBg();
+            });
+        </script>
+        <div style="position: absolute; inset: 0; z-index: 1; background: #054163d9;"></div>
+        <div class="container" style="position: relative; z-index: 2;">
             <img src="images/qtv2.png" class="hero-img mb-4" style="max-width: 69%;" alt="QT Connect App">
             <h1>QT Connect 2.0</h1>
             <p>
               A secure messaging platform for organizations  <br> 
-End-to-end encrypted. Cross-platform. Trusted worldwide.
+    End-to-end encrypted. Cross-platform. Trusted worldwide.
             </p>
             <div id="download-buttons" class="d-flex flex-wrap justify-content-center gap-2 mt-4">
                 <a id="main-download-btn" href="#" class="btn btn-rounded-icon shadow-sm">
@@ -227,7 +245,6 @@ End-to-end encrypted. Cross-platform. Trusted worldwide.
                     <i class="ti-android"></i> Android
                 </a>
             </div>
-         
         </div>
     </section>
 
@@ -470,5 +487,9 @@ Click on one of the buttons below that corresponds to the Operating System You a
             mainBtn.innerHTML = `<i class="${os.icon}"></i> ${os.text}`;
             </script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+  AOS.init();
+</script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 </body>
 </html>
